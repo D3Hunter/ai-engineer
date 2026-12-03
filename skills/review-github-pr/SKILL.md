@@ -26,7 +26,7 @@ Read only references relevant to the changed contracts. A change may use several
 | Failure handling, retries, concurrency, resource growth, performance | [Runtime reliability](references/runtime-reliability.md) |
 | Versioned contracts, upgrades, migrations | [Compatibility](references/compatibility.md) |
 | Test changes, regression assertions, determinism, isolation across any review area | [Test quality](references/test-quality.md) |
-| Abstraction, layering, names, comments, definition collisions | [Maintainability](references/maintainability.md) |
+| Every changed implementation: guard reachability, simpler alternatives, abstraction, layering, and responsibility boundaries | [Maintainability](references/maintainability.md) |
 | Chunked parsing, record framing, stateful readers | [Streaming and framing](references/streaming-framing.md) |
 
 Launch independent reviewers without inherited conversation history (`fork_turns="none"`, `fork_context=false`, or equivalent). Supply this skill's path, the objective, repository instructions, absolute code path, pinned target, and assigned risks/references; withhold other reviewers' findings and the lead's conclusions. Delegated reviewers follow the common static-review, evidence, and reporting contract in **Review and Consolidate** for their assignment and return findings and coverage gaps. They do not launch reviewers, prepare resources, publish, or clean up.
@@ -35,13 +35,13 @@ Wait for assigned reviewers; slow progress alone is not a failure. Preserve comp
 
 ## Review and Consolidate
 
-Review statically: do not modify source or run builds, tests, or benchmarks. Inspect changed functions and relevant callers, callees, tests, and unchanged fallback branches. Trace normal and adversarial paths across affected boundaries; use the conditional domain checks above. Report meaningful coverage limits instead of recording a pass or `N/A` for every checklist section.
+Review statically: do not modify source or run builds, tests, or benchmarks. Inspect changed functions and relevant callers, callees, tests, and unchanged fallback branches. Trace normal and adversarial paths across affected boundaries; use the conditional domain checks above. Always assess `if` conditions in or governing changed code, implementation choices, and responsibility boundaries using Maintainability. For newly started Go goroutines, check panic handling using Runtime reliability. Report meaningful coverage limits instead of recording a pass or `N/A` for every checklist section.
 
-Keep findings supported by code, a concrete failure scenario, or a material maintenance risk. Distinguish existing problems from issues introduced or worsened by the diff. Repository rules take precedence over personal preferences; naming polish, additional abstraction, or more tests are not findings without a specific consequence. Put uncertain hypotheses and targeted validation requests separately, with a minimal scenario, suggested command, and expected result where practical.
+Keep defect findings supported by code, a concrete failure scenario, or a material maintenance risk. Distinguish existing problems from issues introduced or worsened by the diff. Repository rules take precedence over personal preferences. A proven redundant guard or a specific simplification can be a nonblocking design suggestion when its benefit is clear; naming polish, additional abstraction, or more tests are not findings without a specific consequence. Put uncertain hypotheses and targeted validation requests separately, with a minimal scenario, suggested command, and expected result where practical.
 
 The lead verifies candidate findings against the pinned code, removes unsupported claims, combines reports of the same issue, and resolves severity from impact. A fresh verifier can help resolve disputed or complex candidates; give that role the hypotheses to verify. Keep distinct issues separate even at the same location.
 
-Return one actionable issue per finding: severity, concise title, precise `path:line`, trigger/evidence, impact, and suggested change. Order by `Blocker` (data loss, corruption, or critical contract failure), `Major` (substantial user or operational impact), then `Minor` (bounded impact). Reserve `Info`/`Nit` for explicitly requested polish. A no-findings result should state the reviewed scope and material limitations without implying exhaustive proof.
+Return one actionable issue per finding: severity, concise title, precise `path:line`, trigger/evidence, impact, and suggested change. Order by `Blocker` (data loss, corruption, or critical contract failure), `Major` (substantial user or operational impact), then `Minor` (bounded impact). Use `Info` for concrete, nonblocking simplifications; reserve `Nit` for explicitly requested polish. A no-findings result should state the reviewed scope and material limitations without implying exhaustive proof.
 
 ## Deliver and Clean Up
 
